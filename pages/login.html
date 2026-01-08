@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0ea5e9">
+    <title>Pantukan Travel Guide - Login</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                </div>
+                <h1 class="login-title">Welcome to Pantukan</h1>
+                <p class="login-subtitle">Your gateway to Davao de Oro adventures</p>
+            </div>
+
+            <div class="form-toggle">
+                <button class="toggle-btn active" id="loginToggle">Sign In</button>
+                <button class="toggle-btn" id="registerToggle">Register</button>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-input" id="username" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary login-btn">Sign In</button>
+            </form>
+
+            <form id="registerForm" class="login-form" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="fullName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="regEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="regPassword" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" class="form-input" id="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary login-btn">Create Account</button>
+            </form>
+
+        </div>
+    </div>
+
+    <script src="../utils/auth.js"></script>
+    <script>
+        // Form toggle
+        const loginToggle = document.getElementById('loginToggle');
+        const registerToggle = document.getElementById('registerToggle');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+
+        loginToggle.addEventListener('click', () => {
+            loginToggle.classList.add('active');
+            registerToggle.classList.remove('active');
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+        });
+
+        registerToggle.addEventListener('click', () => {
+            registerToggle.classList.add('active');
+            loginToggle.classList.remove('active');
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+        });
+
+        // Login form
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Debug: show what was entered
+            console.log('Username entered:', username);
+            console.log('Password entered:', password);
+            
+            // Simple authentication
+            if (username === 'user' && password === 'user123') {
+                // Store login info
+                localStorage.setItem('userRole', 'user');
+                localStorage.setItem('username', username);
+                localStorage.setItem('isLoggedIn', 'true');
+                window.location.href = 'index.html';
+            } else if (username === 'host' && password === 'host123') {
+                // Store login info
+                localStorage.setItem('userRole', 'host');
+                localStorage.setItem('username', username);
+                localStorage.setItem('isLoggedIn', 'true');
+                window.location.href = 'host-dashboard.html';
+            } else {
+                alert('Invalid credentials. Please try again.\n\nTry:\nUser: user / user123\nHost: host / host123');
+            }
+        });
+
+        // Register form
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validation
+            if (password !== confirmPassword) {
+                alert('Passwords do not match. Please try again.');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long.');
+                return;
+            }
+            
+            // In production, this would send data to server
+            alert('Registration successful! You can now log in with your credentials.');
+            
+            // Switch to login form
+            loginToggle.click();
+        });
+    </script>
+</body>
+</html>

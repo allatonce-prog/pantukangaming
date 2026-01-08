@@ -44,7 +44,7 @@ const AuthModule = (() => {
         localStorage.removeItem('username');
         currentUser = null;
         userRole = null;
-        window.location.href = 'login.html';
+        window.location.href = '../pages/login.html';
     }
 
     function getCurrentUser() {
@@ -61,7 +61,7 @@ const AuthModule = (() => {
 
     function requireAuth() {
         if (!isAuthenticated()) {
-            window.location.href = 'login.html';
+            window.location.href = '../pages/login.html';
             return false;
         }
         return true;
